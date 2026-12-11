@@ -2,6 +2,7 @@
 #include <array> 
 #include <iostream> 
 #include <cmath>
+#include <stdexcept>
 
 namespace VecUtils
 {
@@ -17,7 +18,7 @@ namespace VecUtils
     REAL dot(const std::array<REAL, N> &v1, const std::array<REAL, N> &v2)
     {
         REAL dot = 0;
-        for(size_t i = 0; i < N; i++)
+        for(std::size_t i = 0; i < N; i++)
         {
             dot += v1[i] * v2[i];
         }
@@ -28,7 +29,7 @@ namespace VecUtils
     std::array<REAL, N> operator*(std::array<REAL, N> const& v, SCALAR x)
     {
         std::array<REAL, N> out;
-        for(size_t i = 0; i < N; i++)
+        for(std::size_t i = 0; i < N; i++)
         {
             out[i] = v[i] * x;
         }
@@ -45,7 +46,7 @@ namespace VecUtils
     std::array<REAL, N> operator/(std::array<REAL, N> const& v, SCALAR x)
     {
         std::array<REAL, N> out;
-        for(size_t i = 0; i < N; i++)
+        for(std::size_t i = 0; i < N; i++)
         {
             out[i] = v[i] / x;
         }
@@ -56,7 +57,7 @@ namespace VecUtils
     std::array<REAL, N> operator+(std::array<REAL, N> const& v1, std::array<REAL, N> const &v2)
     {
         std::array<REAL, N> out;
-        for(size_t i = 0; i < N; i++)
+        for(std::size_t i = 0; i < N; i++)
         {
             out[i] = v1[i] + v2[i];
         }
@@ -66,7 +67,7 @@ namespace VecUtils
     template<typename REAL, std::size_t N>
     std::array<REAL, N>& operator+=(std::array<REAL, N>& v1, std::array<REAL, N> const &v2)
     {
-        for(size_t i = 0; i < N; i++)
+        for(std::size_t i = 0; i < N; i++)
         {
             v1[i] += v2[i];
         }
@@ -76,7 +77,7 @@ namespace VecUtils
     template<typename REAL, std::size_t N>
     std::array<REAL, N>& operator-=(std::array<REAL, N>& v1, std::array<REAL, N> const &v2)
     {
-        for(size_t i = 0; i < N; i++)
+        for(std::size_t i = 0; i < N; i++)
         {
             v1[i] -= v2[i];
         }
@@ -87,7 +88,7 @@ namespace VecUtils
     std::array<REAL, N> operator-(std::array<REAL, N> const& v1, std::array<REAL, N> const &v2)
     {
         std::array<REAL, N> out;
-        for(size_t i = 0; i < N; i++)
+        for(std::size_t i = 0; i < N; i++)
         {
             out[i] = v1[i] - v2[i];
         }
@@ -102,7 +103,7 @@ namespace VecUtils
         {
             throw std::runtime_error("Vector with magnitude zero in norm");
         }
-        return v * (1.0 / sqrt(magnitude));
+        return v / sqrt(magnitude);
     }
 
     template<typename REAL, std::size_t N>
@@ -115,11 +116,12 @@ namespace VecUtils
     std::ostream& operator<<(std::ostream &os, const std::array<REAL, N> &v)
     {
         os << "(";
-        for(size_t i = 0; i < (N-1); i++)
+        for(std::size_t i = 0; i < N; i++)
         {
-            os << v[i] << ", ";
+            os << v[i];
+            if(i < (N-1)) os << ",";
         }
-        os << v[N-1] << ")";
+        os << ")";
         return os;
     }
 }   
